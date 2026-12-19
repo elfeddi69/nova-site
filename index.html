@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA — Architecture IA &amp; Services Techniques</title>
+  <meta name="description" content="NOVA, studio d'IA appliquée à Lyon : audit IA express, automatisation, assistant IA sur vos documents, site vitrine avec assistant, voix et maintenance. Données chez vous.">
+  <style>
+    :root {
+      --bg: #090c12;
+      --surface: #111722;
+      --surface-2: #172030;
+      --text: #eef3f8;
+      --muted: #96a4b8;
+      --line: #233046;
+      --accent: #38bdf8;
+      --accent-2: #22d3ee;
+      --aaz: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(9, 12, 18, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 68px; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.1em; }
+    .mark {
+      width: 12px; height: 12px; border-radius: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: inline-block;
+    }
+    nav ul { display: flex; list-style: none; gap: 22px; font-size: 0.92rem; color: var(--muted); }
+    nav a:hover { color: var(--text); }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 8px;
+      font-weight: 700; font-size: 0.92rem; background: var(--accent); color: #061018;
+    }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    .btn-aaz { background: var(--aaz); color: #191002; }
+
+    .hero {
+      padding: 76px 0 58px; border-bottom: 1px solid var(--line);
+      background: radial-gradient(circle at 18% 0%, rgba(56,189,248,0.14), transparent 45%);
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.78rem; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--accent); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.14; max-width: 19ch; margin-bottom: 18px; }
+    .lead { color: var(--muted); max-width: 60ch; font-size: 1.05rem; margin-bottom: 28px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+    h2 { font-size: 1.6rem; margin-bottom: 10px; }
+    .sub { color: var(--muted); margin-bottom: 32px; max-width: 62ch; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .card h3 { font-size: 1.06rem; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+    .price { font-size: 1.4rem; font-weight: 800; color: var(--accent-2); }
+    .step { font-size: 0.78rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
+
+    .banner {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px;
+      padding: 28px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 18px;
+    }
+
+    footer {
+      padding: 32px 0; color: var(--muted); font-size: 0.86rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .hdr { padding: 10px 0; }
+      nav { order: 3; width: 100%; overflow-x: auto; }
+      nav ul { gap: 16px; white-space: nowrap; padding-bottom: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hdr">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span><span>NOVA</span></a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#prestations">Prestations</a></li>
+          <li><a href="#methode">Méthode</a></li>
+          <li><a href="#preuves">Preuves</a></li>
+          <li><a href="#aaz">Formation AAZ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="#contact">Devis</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Architecture IA &amp; déploiement local</span>
+        <h1>Systèmes IA sobres, rapides et maîtrisés.</h1>
+        <p class="lead">
+          Audit, déploiement local, architecture multi-agents et maintenance sans traceur.
+          Site autonome prêt pour GitHub Pages.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#prestations">Voir les 6 offres</a>
+          <a class="btn btn-ghost" href="#methode">Méthode 4 étapes</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="prestations">
+      <div class="wrap">
+        <h2>Prestations NOVA</h2>
+        <p class="sub">Tarifs fixes, livrables vérifiables, zéro JavaScript.</p>
+        <div class="grid-3">
+          <article class="card"><div><h3>Audit IA express</h3><p>2 h d'atelier + rapport de 5 pages, 3 recommandations.</p></div><div class="price">390 €</div></article>
+          <article class="card"><div><h3>Automatisation d'une tâche</h3><p>Script sur mesure (e-mails, fichiers, tableaux), installé et documenté.</p></div><div class="price">690 €</div></article>
+          <article class="card"><div><h3>Assistant IA sur vos documents</h3><p>Chatbot RAG local, 100 documents indexés, en français.</p></div><div class="price">2 400 €</div></article>
+          <article class="card"><div><h3>Site vitrine avec assistant</h3><p>Site one-page et assistant qui répond aux questions courantes.</p></div><div class="price">1 200 €</div></article>
+          <article class="card"><div><h3>Voix et doublage</h3><p>1 minute de voix off générée, mixée et livrée.</p></div><div class="price">90 €</div></article>
+          <article class="card"><div><h3>Maintenance</h3><p>Mises à jour et surveillance de 3 scripts.</p></div><div class="price">49 € / mois</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="methode">
+      <div class="wrap">
+        <h2>Méthode en 4 étapes</h2>
+        <p class="sub">Exécution courte et reproductible.</p>
+        <div class="grid-4">
+          <div class="card"><span class="step">01 / CADRAGE</span><h3>Spécification</h3><p>Contraintes et critères fixés.</p></div>
+          <div class="card"><span class="step">02 / BUILD</span><h3>Implémentation</h3><p>Composants minimaux versionnés.</p></div>
+          <div class="card"><span class="step">03 / VÉRIF</span><h3>Recette</h3><p>Latence, mémoire et cas réels.</p></div>
+          <div class="card"><span class="step">04 / TRANSFERT</span><h3>Exploitation</h3><p>Scripts, reprise et MCO.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preuves">
+      <div class="wrap">
+        <h2>Preuves &amp; conformité</h2>
+        <p class="sub">Aligné avec le kit commercial 2027.</p>
+        <div class="grid-3">
+          <div class="card"><h3>Zéro JS / Zéro traceur</h3><p>HTML + CSS autonomes, chargement immédiat.</p></div>
+          <div class="card"><h3>Dossier prêt</h3><p>Devis, facture, CGV et checklist SIREN.</p></div>
+          <div class="card"><h3>Périmètre clair</h3><p>NOVA pour la société, AAZ pour la formation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="aaz">
+      <div class="wrap">
+        <div class="banner">
+          <div>
+            <h2>Portail formation AAZ</h2>
+            <p class="sub" style="margin-bottom:0;">
+              IA locale sur téléphone &amp; Termux : packs 49–99 €, ateliers 300–500 €, 8 modules.
+            </p>
+          </div>
+          <a class="btn btn-aaz" href="mailto:elfeddi71@gmail.com">Contact AAZ</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="banner">
+          <div>
+            <h2>Contact NOVA</h2>
+            <p class="sub" style="margin-bottom:0;">Écrire à elfeddi71@gmail.com avec la prestation choisie.</p>
+          </div>
+          <a class="btn" href="mailto:elfeddi71@gmail.com">elfeddi71@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%;">
+      <span>NOVA — EI Hassan El Feddi · SIREN à compléter · Lyon · France</span>
+      <span>TVA : vérifier la mention franchise sur impots.gouv.fr avant 1re facture.</span>
+    </div>
+  </footer>
+</body>
+</html>
